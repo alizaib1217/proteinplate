@@ -33,7 +33,7 @@
     const L = PP.L(r);
     $('#hero-title').textContent = L.title;
     $('#hero-line').textContent = L.line;
-    $('#hero-cta').href = 'recipe.html?slug=' + r.slug;
+    $('#hero-cta').href = PP.href(r.slug);
     word.firstElementChild.textContent = L.word;
     fitWord();
     // re-fit once the glyphs of the new word are surely loaded (umlauts can come from another subset)

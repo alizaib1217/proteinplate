@@ -3,9 +3,11 @@
   'use strict';
   const PP = window.PP;
   const root = document.getElementById('recipe-root');
-  const slug = new URLSearchParams(location.search).get('slug') || PP.recipes[0].slug;
+  const qsSlug = new URLSearchParams(location.search).get('slug');
+  if (!document.body.dataset.slug && qsSlug && PP.bySlug[qsSlug]) { location.replace(PP.href(qsSlug)); return; }
+  const slug = document.body.dataset.slug || qsSlug || PP.recipes[0].slug;
   const r = PP.bySlug[slug];
-  if (!r) { root.innerHTML = `<div class="wrap" style="padding:80px 0"><p class="h-md" data-i18n="r.notFound">${PP.t('r.notFound')}</p><p style="margin-top:16px"><a class="btn btn-ink" href="index.html#recipes">${PP.esc(PP.t('r.back'))}</a></p></div>`; document.title = PP.t('r.notFound') + ' · ProteinPlate'; return; }
+  if (!r) { root.innerHTML = `<div class="wrap" style="padding:80px 0"><p class="h-md" data-i18n="r.notFound">${PP.t('r.notFound')}</p><p style="margin-top:16px"><a class="btn btn-ink" href="${PP.ROOT}index.html#recipes">${PP.esc(PP.t('r.back'))}</a></p></div>`; document.title = PP.t('r.notFound') + ' · ProteinPlate'; return; }
 
   PP.applyTheme(document.body, r);
   document.title = `${PP.L(r).title} · ProteinPlate`;
@@ -43,7 +45,7 @@
     <section class="r-hero">
       <div class="wrap">
         <div>
-          <a class="crumb" href="index.html#recipes"><span aria-hidden="true">←</span> ${PP.esc(PP.t('r.back'))}</a>
+          <a class="crumb" href="${PP.ROOT}index.html#recipes"><span aria-hidden="true">←</span> ${PP.esc(PP.t('r.back'))}</a>
           <p class="label" style="margin:10px 0 0">${PP.esc(PP.t('cat.' + r.category))}</p>
           <h1 class="r-title">${PP.esc(L.title)}</h1>
           <p class="r-summary">${PP.esc(L.summary)}</p>

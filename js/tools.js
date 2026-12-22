@@ -143,7 +143,7 @@
         if (e) {
           const L = PP.L(e.r), m = PP.M(e.r);
           html += `<div class="pslot" data-slot="${PP.esc(lbl)}"><div class="meal" style="--mc:${e.r.color};--mf:${PP.onColor(e.r.color)}">
-            <div><a href="recipe.html?slug=${e.r.slug}">${PP.esc(L.title)}</a><span class="mono meal-m"><b>${PP.fmtM(m.kcal)} kcal</b><b>${PP.fmtM(m.protein_g, 1)} g protein</b></span></div>
+            <div><a href="${PP.href(e.r.slug)}">${PP.esc(L.title)}</a><span class="mono meal-m"><b>${PP.fmtM(m.kcal)} kcal</b><b>${PP.fmtM(m.protein_g, 1)} g protein</b></span></div>
             <button type="button" data-remove="${d}:${s}" aria-label="${PP.esc(PP.t('p.remove', { name: L.title }))}">×</button></div></div>`;
         } else {
           html += `<div class="pslot" data-slot="${PP.esc(lbl)}"><button type="button" class="slot-add" data-add="${d}:${s}" aria-label="${PP.esc(PP.t('p.addTo', { day: PP.t('day.' + d), slot: lbl }))}">+ ${PP.esc(PP.t('p.add'))}</button></div>`;

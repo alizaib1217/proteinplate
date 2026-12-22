@@ -5,6 +5,8 @@
   const PP = (window.PP = {});
   const SS = window.sessionStorage; // visit-only state; never localStorage
   const DATA = window.PP_DATA;
+  PP.ROOT = document.documentElement.dataset.root || '';
+  PP.href = slug => PP.ROOT + 'r/' + slug + '.html';
   PP.recipes = DATA.recipes;
   PP.bySlug = Object.fromEntries(PP.recipes.map(r => [r.slug, r]));
   const fullWait = {};
@@ -17,7 +19,7 @@
   };
   PP.loadFull = slugs => Promise.all([...new Set(slugs)].filter(s => PP.bySlug[s] && !PP.bySlug[s].full).map(s => fullWait[s] || (fullWait[s] = new Promise((ok, fail) => {
     const el = document.createElement('script');
-    el.src = 'data/r/' + encodeURIComponent(s) + '.js';
+    el.src = PP.ROOT + 'data/r/' + encodeURIComponent(s) + '.js';
     el.onload = () => (mergeFull(s) ? ok() : fail(new Error('recipe data missing: ' + s)));
     el.onerror = () => { delete fullWait[s]; el.remove(); fail(new Error('recipe data failed: ' + s)); };
     document.head.appendChild(el);
@@ -106,16 +108,8 @@
     const title = PP.esc(PP.L(r).title);
     if (r.image && r.image_kind === 'photo' && r.image.indexOf('img/r/') === 0) {
       const sm = r.image.replace('.webp', '-480.webp');
-      return `<img class="dish-img is-photo ${cls}" src="${r.image}" alt="${title}" srcset="${sm} 480w, ${r.image} 800w"
+      return `<img class="dish-img is-photo ${cls}" src="${PP.ROOT}${r.image}" alt="${title}" srcset="${PP.ROOT}${sm} 480w, ${PP.ROOT}${r.image} 800w"
         sizes="${sizes || '(max-width: 820px) 92vw, 380px'}" width="800" height="800" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-    }
-    if (r.image) {
-      const small = r.image.replace('.webp', r.image_kind === 'photo' ? '-480.webp' : '-600.webp');
-      const big = r.image_kind === 'photo' ? 800 : 1000, sm = r.image_kind === 'photo' ? 480 : 600;
-      return `<img class="dish-img ${r.image_kind === 'photo' ? 'is-photo' : 'is-cutout'} ${cls}" src="${r.image}" alt="${title}"
-        srcset="${small} ${sm}w, ${r.image_kind === 'photo' ? '' : r.image.replace('.webp', '-800.webp') + ' 800w, '}${r.image} ${big}w" sizes="${sizes || '(max-width: 820px) 60vw, 380px'}"
-        width="${r.image_kind === 'photo' ? 800 : 1000}" height="${r.image_kind === 'photo' ? 800 : 1000}"
-        ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
     }
     const letter = PP.esc(PP.L(r).title.trim()[0]);
     return `<div class="plate ${cls}" role="img" aria-label="${title}" style="--pc:${r.color};--pa:${r.accent};--pf:${PP.onColor(r.color)}">
@@ -124,7 +118,7 @@
   PP.card = r => {
     const L = PP.L(r), m = PP.M(r);
     const fg = PP.onColor(r.color);
-    return `<a class="card" href="recipe.html?slug=${r.slug}" data-slug="${r.slug}" style="--cc:${r.color};--cf:${fg};--ca:${r.accent};--caf:${PP.onColor(r.accent)}">
+    return `<a class="card" href="${PP.href(r.slug)}" data-slug="${r.slug}" style="--cc:${r.color};--cf:${fg};--ca:${r.accent};--caf:${PP.onColor(r.accent)}">
       <div class="card-media ${r.image_kind === 'photo' ? 'has-photo' : ''}">${PP.dish(r)}</div>
       <div class="card-body">
         <p class="label card-cat">${PP.esc(PP.t('cat.' + r.category))}</p>
@@ -247,7 +241,7 @@
       if (e.submitter && e.submitter.value === 'ok') {
         const d = +dlg.querySelector('#add-day').value, s = dlg.querySelector('#add-slot').value;
         PP.plan.put(d, s, slug);
-        PP.toast(`${PP.esc(PP.t('add.ok', { day: PP.t('day.' + d), slot: PP.t('slot.' + s) }))} <a href="tools.html#plan">${PP.esc(PP.t('add.open'))} →</a>`);
+        PP.toast(`${PP.esc(PP.t('add.ok', { day: PP.t('day.' + d), slot: PP.t('slot.' + s) }))} <a href="${PP.ROOT}tools.html#plan">${PP.esc(PP.t('add.open'))} →</a>`);
       }
     });
     dlg.showModal();
