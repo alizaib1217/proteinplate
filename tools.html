@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness tools · ProteinPlate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23F5A524%27 stroke=%27%231F1A17%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%231F1A17%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>/* intro gate: hide header + hero until the 3 faces are in (failsafe 1500 ms), so nothing swaps or shifts */
+(function(){var d=document.documentElement;d.classList.add('fonts-wait');var done=function(){d.classList.remove('fonts-wait');d.classList.add('fonts-ok');};
+if(!document.fonts||!document.fonts.load){done();return;}setTimeout(done,1500);
+Promise.all(['400 100px Anton','400 17px "DM Sans"','700 17px "DM Sans"','500 12px "JetBrains Mono"'].map(function(f){return document.fonts.load(f);})).then(done,done);})();</script>
+
+</head>
+<body class="page-tools" data-title-key="meta.tools">
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="ProteinPlate"><span class="logo-mark" aria-hidden="true"></span>ProteinPlate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#recipes" data-i18n="nav.recipes">Recipes</a>
+      <a href="tools.html" aria-current="page" data-i18n="nav.tools">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="t-hero on-color">
+    <span class="bigword" aria-hidden="true">MACROS</span>
+    <div class="wrap">
+      <h1 class="h-xl" data-i18n="t.title">Fitness tools</h1>
+      <p data-i18n="t.sub">Work out your numbers, plan the week, shop once.</p>
+      <div class="tabs" role="tablist" data-i18n-attr="aria-label:t.title">
+        <button class="tab" role="tab" id="tab-calc" aria-controls="calc" aria-selected="true"><span class="label">01</span><span data-i18n="t.calc">Macro calculator</span></button>
+        <button class="tab" role="tab" id="tab-plan" aria-controls="plan" aria-selected="false" tabindex="-1"><span class="label">02</span><span data-i18n="t.plan">Meal planner</span></button>
+        <button class="tab" role="tab" id="tab-list" aria-controls="list" aria-selected="false" tabindex="-1"><span class="label">03</span><span data-i18n="t.list">Shopping list</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- a) MACRO CALCULATOR -->
+  <section class="panel" id="calc" role="tabpanel" aria-labelledby="tab-calc">
+    <div class="wrap calc">
+      <form id="calc-form" novalidate>
+        <fieldset class="seg"><legend data-i18n="c.sex">Sex</legend>
+          <label><input type="radio" name="sex" value="m" checked><span data-i18n="c.male">Male</span></label>
+          <label><input type="radio" name="sex" value="f"><span data-i18n="c.female">Female</span></label>
+        </fieldset>
+        <div class="row2">
+          <div class="field"><label for="age" data-i18n="c.age">Age</label>
+            <div class="unit-in"><input class="input" id="age" name="age" type="number" inputmode="numeric" min="15" max="90" required><span class="u" data-i18n="c.years">years</span></div>
+            <p class="err" id="age-err" hidden data-i18n="c.err">Please check this value.</p></div>
+          <div class="field"><label for="height" data-i18n="c.height">Height</label>
+            <div class="unit-in"><input class="input" id="height" name="height" type="number" inputmode="numeric" min="130" max="230" required><span class="u">cm</span></div>
+            <p class="err" id="height-err" hidden data-i18n="c.err">Please check this value.</p></div>
+        </div>
+        <div class="field"><label for="weight" data-i18n="c.weight">Weight</label>
+          <div class="unit-in"><input class="input" id="weight" name="weight" type="number" inputmode="decimal" min="35" max="250" step="0.1" required><span class="u">kg</span></div>
+          <p class="err" id="weight-err" hidden data-i18n="c.err">Please check this value.</p></div>
+        <div class="field"><label for="activity" data-i18n="c.activity">Activity level</label>
+          <select id="activity" name="activity">
+            <option value="1.2" data-i18n="c.a1">Little or no exercise</option>
+            <option value="1.375" data-i18n="c.a2">Light</option>
+            <option value="1.55" selected data-i18n="c.a3">Moderate</option>
+            <option value="1.725" data-i18n="c.a4">Hard</option>
+            <option value="1.9" data-i18n="c.a5">Very hard</option>
+          </select></div>
+        <fieldset class="seg"><legend data-i18n="c.goal">Goal</legend>
+          <label><input type="radio" name="goal" value="lose" checked><span data-i18n="c.lose">Lose fat</span></label>
+          <label><input type="radio" name="goal" value="maintain"><span data-i18n="c.maintain">Maintain</span></label>
+          <label><input type="radio" name="goal" value="gain"><span data-i18n="c.gain">Build muscle</span></label>
+        </fieldset>
+        <button class="btn btn-ink" type="submit" data-i18n="c.go">Calculate</button>
+      </form>
+      <div>
+        <div id="calc-out" aria-live="polite"><div class="calc-empty" data-i18n="c.empty">Fill in your details and press Calculate.</div></div>
+        <details class="how"><summary data-i18n="c.how">How we calculate</summary><p data-i18n="c.howBody"></p></details>
+        <p class="disclaimer" data-i18n="c.disclaimer">An estimate to start from, not medical advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- b) MEAL PLANNER -->
+  <section class="panel" id="plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <div class="wrap">
+      <div class="sub-line">
+        <p class="notice">⚠ <span data-i18n="p.note">Your plan is not saved. Print it to keep it.</span></p>
+        <div class="plan-target" id="plan-target"></div>
+      </div>
+      <div class="plan" id="plan-grid"></div>
+      <div class="week" id="week"></div>
+      <div class="plan-actions no-print">
+        <button type="button" class="btn btn-ink" id="plan-print" data-i18n="p.print">Print plan</button>
+        <button type="button" class="btn btn-ghost" id="plan-clear" data-i18n="p.clear">Clear plan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- c) SHOPPING LIST -->
+  <section class="panel" id="list" role="tabpanel" aria-labelledby="tab-list" hidden>
+    <div class="wrap">
+      <div class="sub-line">
+        <div><h2 class="h-lg" data-i18n="l.title">Shopping list</h2><p class="note" data-i18n="l.sub"></p></div>
+        <button type="button" class="btn btn-ink no-print" id="list-print" data-i18n="l.print">Print list</button>
+      </div>
+      <div id="list-out"></div>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet-dialog picker" id="picker" aria-labelledby="picker-h"></dialog>
+
+<footer class="site-foot">
+  <div class="wrap"><p data-i18n="foot.made">ProteinPlate · High-protein recipes, written in our own words. Dish photos made by us.</p><p data-i18n="foot.sample">Nothing you enter is stored.</p></div>
+</footer>
+<script src="i18n.js"></script>
+<script src="data/index.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>

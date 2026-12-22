@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe · ProteinPlate</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23F5A524%27 stroke=%27%231F1A17%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%231F1A17%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>/* intro gate: hide header + hero until the 3 faces are in (failsafe 1500 ms), so nothing swaps or shifts */
+(function(){var d=document.documentElement;d.classList.add('fonts-wait');var done=function(){d.classList.remove('fonts-wait');d.classList.add('fonts-ok');};
+if(!document.fonts||!document.fonts.load){done();return;}setTimeout(done,1500);
+Promise.all(['400 100px Anton','400 17px "DM Sans"','700 17px "DM Sans"','500 12px "JetBrains Mono"'].map(function(f){return document.fonts.load(f);})).then(done,done);})();</script>
+
+</head>
+<body class="page-recipe on-color" data-title-key="meta.recipe">
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="ProteinPlate"><span class="logo-mark" aria-hidden="true"></span>ProteinPlate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#recipes" data-i18n="nav.recipes">Recipes</a>
+      <a href="tools.html" data-i18n="nav.tools">Tools</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div id="recipe-root"></div></main>
+<footer class="site-foot" style="background:var(--cream);color:var(--ink-soft)">
+  <div class="wrap"><p data-i18n="foot.made">ProteinPlate · High-protein recipes, written in our own words. Dish photos made by us.</p><p data-i18n="foot.sample">Nothing you enter is stored.</p></div>
+</footer>
+<script src="i18n.js"></script>
+<script src="data/index.js"></script>
+<script src="js/common.js"></script>
+<script src="js/recipe.js"></script>
+</body>
+</html>
