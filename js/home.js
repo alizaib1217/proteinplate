@@ -147,10 +147,10 @@
   const render = (force, more) => {
     // controls → UI
     kmin.value = st.kmin; kmax.value = st.kmax; pmin.value = st.pmin;
-    $('#kcal-range').style.setProperty('--lo', (st.kmin / KMAX * 100) + '%');
-    $('#kcal-range').style.setProperty('--hi', (st.kmax / KMAX * 100) + '%');
-    $('#p-range').style.setProperty('--lo', '0%');
-    $('#p-range').style.setProperty('--hi', (st.pmin / PMAX * 100) + '%');
+    $('#kcal-range').style.setProperty('--lo-n', st.kmin / KMAX);
+    $('#kcal-range').style.setProperty('--hi-n', st.kmax / KMAX);
+    $('#p-range').style.setProperty('--lo-n', 0);
+    $('#p-range').style.setProperty('--hi-n', st.pmin / PMAX);
     $('#kcal-o').textContent = `${st.kmin}–${st.kmax}${st.kmax === KMAX ? '+' : ''} kcal`;
     $('#pmin-o').textContent = `${st.pmin} g`;
     kmin.setAttribute('aria-valuetext', st.kmin + ' kcal'); kmax.setAttribute('aria-valuetext', st.kmax + ' kcal'); pmin.setAttribute('aria-valuetext', st.pmin + ' g');

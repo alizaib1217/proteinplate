@@ -130,8 +130,9 @@
   };
   const renderPlan = () => {
     const T = target(), all = PP.plan.entries();
-    $('#plan-target').innerHTML = `<span class="label">${PP.esc(PP.t('p.target'))}</span><b>${PP.num(T.kcal)} kcal</b><b>${T.protein} g ${PP.esc(PP.t('macro.protein'))}</b>
-      <span class="note" style="margin:0">${PP.esc(PP.t(T.mine ? 'p.targetYours' : 'p.targetDefault'))}</span>`;
+    $('#plan-target').innerHTML = `<span class="label">${PP.esc(PP.t('p.target'))}</span>
+      <span class="pt-vals"><b>${PP.num(T.kcal)} kcal</b><b>${T.protein} g ${PP.esc(PP.t('macro.protein'))}</b></span>
+      <span class="note">${PP.esc(PP.t(T.mine ? 'p.targetYours' : 'p.targetDefault'))}</span>`;
     let html = `<div class="ph"></div>${PP.SLOTS.map(s => `<div class="ph">${PP.esc(PP.t('slot.' + s))}</div>`).join('')}<div class="ph">${PP.esc(PP.t('p.total'))}</div>`;
     for (let d = 0; d < 7; d++) {
       const de = all.filter(e => e.day === d);
@@ -142,7 +143,7 @@
         if (e) {
           const L = PP.L(e.r), m = PP.M(e.r);
           html += `<div class="pslot" data-slot="${PP.esc(lbl)}"><div class="meal" style="--mc:${e.r.color};--mf:${PP.onColor(e.r.color)}">
-            <div><a href="recipe.html?slug=${e.r.slug}">${PP.esc(L.title)}</a><span class="mono">${PP.fmtM(m.kcal)} kcal · ${PP.fmtM(m.protein_g, 1)} g P</span></div>
+            <div><a href="recipe.html?slug=${e.r.slug}">${PP.esc(L.title)}</a><span class="mono meal-m"><b>${PP.fmtM(m.kcal)} kcal</b><b>${PP.fmtM(m.protein_g, 1)} g protein</b></span></div>
             <button type="button" data-remove="${d}:${s}" aria-label="${PP.esc(PP.t('p.remove', { name: L.title }))}">×</button></div></div>`;
         } else {
           html += `<div class="pslot" data-slot="${PP.esc(lbl)}"><button type="button" class="slot-add" data-add="${d}:${s}" aria-label="${PP.esc(PP.t('p.addTo', { day: PP.t('day.' + d), slot: lbl }))}">+ ${PP.esc(PP.t('p.add'))}</button></div>`;
@@ -191,11 +192,11 @@
         words.every(w => (PP.L(r).title + ' ' + PP.L(r).ing).toLowerCase().includes(w)))
         .sort((a, b) => (b.pop || 0) - (a.pop || 0));
       $('#pk-po').textContent = pick.pmin + ' g';
-      $('#pk-range').style.setProperty('--hi', (pick.pmin / 70 * 100) + '%');
+      $('#pk-range').style.setProperty('--lo-n', 0); $('#pk-range').style.setProperty('--hi-n', pick.pmin / 70);
       $('#pk-list').innerHTML = list.length ? list.map(r => `<li><button type="button" data-pick="${r.slug}">
         <span class="sw" style="background:${r.color}">${r.image ? PP.dish(r) : PP.dish(r)}</span>
         <span><b>${PP.esc(PP.L(r).title)}</b><span class="mono" style="color:var(--ink-soft)">${PP.esc(PP.t('cat.' + r.category))}</span></span>
-        <span class="mono">${PP.fmtM(PP.M(r).kcal)} kcal<br>${PP.fmtM(PP.M(r).protein_g, 1)} g P</span></button></li>`).join('')
+        <span class="pk-m"><b>${PP.fmtM(PP.M(r).kcal)}</b> kcal<br><b>${PP.fmtM(PP.M(r).protein_g, 1)} g</b> protein</span></button></li>`).join('')
         : `<li class="empty"><p>${PP.esc(PP.t('f.none'))}</p></li>`;
     };
     picker.querySelector('#pk-q').addEventListener('input', e => { pick.q = e.target.value; draw(); });
@@ -277,7 +278,7 @@
       if (!its.length) return '';
       return `<section class="aisle"><h3 class="h-sm">${PP.esc(PP.t('aisle.' + a))}</h3><ul class="shop">${its.map(i => {
         const id = 'sl-' + i.key.replace(/[^a-z0-9]+/g, '-');
-        const qty = (i.unit === 'pinch' || (i.taste && !i.amount)) ? PP.t('l.toTaste') : `${PP.num(nice(i.amount, i.unit), 2)} ${PP.unit(i.unit)}`.trim();
+        const qty = (i.unit === 'pinch' || (i.taste && !i.amount)) ? PP.t('l.toTaste') : `${PP.frac(nice(i.amount, i.unit))} ${PP.unit(i.unit)}`.trim();
         const from = i.recipes.size === 1 ? PP.t('l.from1') : PP.t('l.from', { n: i.recipes.size });
         return `<li data-key="${PP.esc(i.key)}" data-n="${i.recipes.size}"><label for="${id}"><input type="checkbox" id="${id}" data-key="${PP.esc(i.key)}" ${listTicks.has(i.key) ? 'checked' : ''}>
           <span>${PP.esc(i.name)}<small>${PP.esc(from)}</small></span><span class="qty">${PP.esc(qty)}</span></label></li>`;

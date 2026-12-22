@@ -26,7 +26,7 @@
     if (it.amount == null || it.amount === '') return it.note && /taste|geschmack/i.test(it.note) ? '' : '';
     const v = nice(it.amount * k);
     const u = PP.unit(it.unit);
-    const n = v === 0.25 ? '¼' : v === 0.5 ? '½' : v === 0.75 ? '¾' : PP.num(v, 2);
+    const n = PP.frac(v);
     return (n + (u ? ' ' + u : '')).trim();
   };
 
@@ -93,8 +93,8 @@
             </div>
             <p class="note">${PP.esc(PP.t('r.macroNote'))}</p>
             ${L.ingredients.map((g, gi) => `<div class="ing-group"><h3 class="label">${PP.esc(g.group)}</h3><ul class="ing-list">
-              ${g.items.map((it, ii) => { const id = `i${gi}-${ii}`; const a = fmtAmt(it, k); return `<li><label for="${id}"><input type="checkbox" id="${id}" data-tick="${id}" ${st.ticks.has(id) ? 'checked' : ''}>
-                <span class="ing-amt">${PP.esc(a)}</span><span class="ing-name">${PP.esc(it.name)}${it.note ? `<small>${PP.esc(it.note)}</small>` : ''}</span></label></li>`; }).join('')}
+              ${g.items.map((it, ii) => { const id = `i${gi}-${ii}`; const a = fmtAmt(it, k); const shortNote = !a && it.note && it.note.length <= 16; return `<li><label for="${id}"><input type="checkbox" id="${id}" data-tick="${id}" ${st.ticks.has(id) ? 'checked' : ''}>
+                <span class="ing-amt${shortNote ? ' is-note' : ''}">${PP.esc(shortNote ? it.note : a)}</span><span class="ing-name">${PP.esc(it.name)}${it.note && !shortNote ? `<small>${PP.esc(it.note)}</small>` : ''}</span></label></li>`; }).join('')}
             </ul></div>`).join('')}
           </aside>
           <div>
@@ -139,7 +139,7 @@
     document.getElementById('s-plus').disabled = st.servings >= 24;
     const amts = root.querySelectorAll('.ing-amt');
     let i = 0;
-    L.ingredients.forEach(g => g.items.forEach(it => { amts[i++].textContent = fmtAmt(it, k); }));
+    L.ingredients.forEach(g => g.items.forEach(it => { const el = amts[i++]; if (!el.classList.contains('is-note')) el.textContent = fmtAmt(it, k); }));
   };
 
   render();

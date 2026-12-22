@@ -98,6 +98,7 @@
   PP.hasM = r => !!(r.macros_per_serving && r.macros_per_serving.kcal != null);
   PP.ratio = r => PP.hasM(r) && r.macros_per_serving.kcal ? (r.macros_per_serving.protein_g / r.macros_per_serving.kcal) * 100 : 0;
   PP.fmtM = (v, d = 0) => (v == null ? '–' : PP.num(v, d));
+  PP.frac = v => { const w = Math.floor(v + 1e-9), r = v - w; const hit = [[0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾']].find(([x]) => Math.abs(r - x) < 0.02); if (!hit) return PP.num(v, 2); return (w ? w : '') + hit[1]; };
   PP.unit = u => { if (!u || u === 'pcs') return ''; const k = 'unit.' + u; const s = PP.t(k); return s === k ? u : s; };
   PP.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* Dish visual: our generated photo, or a designed CSS plate with the recipe colour + initial. */
