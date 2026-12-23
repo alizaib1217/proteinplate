@@ -34,6 +34,7 @@
 
   const render = () => {
     const L = PP.L(r), m = PP.M(r), k = st.servings / r.servings, hasM = PP.hasM(r);
+    const est = f => (r.macros_estimated || []).includes(f) ? `<span class="approx" aria-label="${PP.esc(PP.t('macro.est'))}">≈</span>` : '';
     document.title = `${L.title} · ProteinPlate`;
     const pk = (m.protein_g || 0) * 4, ck = (m.carbs_g || 0) * 4, fk = (m.fat_g || 0) * 9, tot = (pk + ck + fk) || 1;
     const pct = x => (x / tot * 100).toFixed(1) + '%';
@@ -66,11 +67,11 @@
       </div>
     </section>
     <section class="macro-strip" aria-label="${PP.esc(PP.t('macro.perServing'))}">
-      <div class="wrap">${hasM ? `
-        <div class="ms-item"><span class="v">${PP.fmtM(m.kcal)}</span><span class="label">${PP.esc(PP.t('macro.kcal'))} · ${PP.esc(PP.t('macro.perServing'))}</span></div>
-        <div class="ms-item"><span class="v">${PP.fmtM(m.protein_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.protein'))}</span></div>
-        <div class="ms-item"><span class="v">${PP.fmtM(m.carbs_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.carbs'))}</span></div>
-        <div class="ms-item"><span class="v">${PP.fmtM(m.fat_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.fat'))}</span></div>`
+      <div class="wrap">${hasM ? `<p class="ms-head label">${PP.esc(PP.t('macro.perServing'))}</p>
+        <div class="ms-item"><span class="v">${est('kcal')}${PP.fmtM(m.kcal)}</span><span class="label">${PP.esc(PP.t('macro.kcal'))}<span class="per"> · ${PP.esc(PP.t('macro.perServing'))}</span></span></div>
+        <div class="ms-item"><span class="v">${est('protein_g')}${PP.fmtM(m.protein_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.protein'))}</span></div>
+        <div class="ms-item"><span class="v">${est('carbs_g')}${PP.fmtM(m.carbs_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.carbs'))}</span></div>
+        <div class="ms-item"><span class="v">${est('fat_g')}${PP.fmtM(m.fat_g, 1)} g</span><span class="label">${PP.esc(PP.t('macro.fat'))}</span></div>${(r.macros_estimated || []).length ? `<p class="ms-note">${PP.esc(PP.t('macro.estNote'))}</p>` : ''}`
         : `<div class="ms-item"><span class="label">${PP.esc(PP.t('macro.none'))}</span></div>`}
         ${hasM && m.protein_g != null && m.carbs_g != null && m.fat_g != null ? `<div class="pcf">
           <div class="pcf-bar" role="img" aria-label="${PP.esc(PP.t('macro.protein'))} ${pct(pk)}, ${PP.esc(PP.t('macro.carbs'))} ${pct(ck)}, ${PP.esc(PP.t('macro.fat'))} ${pct(fk)}">

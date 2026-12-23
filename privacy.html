@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · ProteinPlate</title>
+<meta name="description" content="ProteinPlate stores nothing about you: no accounts, no cookies, no tracking.">
+<link rel="canonical" href="https://alizaib1217.github.io/proteinplate/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23F5A524%27 stroke=%27%231F1A17%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%231F1A17%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#F5A524">
+<link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>/* intro gate: hide header + hero until the 3 faces are in (failsafe 1500 ms), so nothing swaps or shifts */
+(function(){var d=document.documentElement;d.classList.add('fonts-wait');var done=function(){d.classList.remove('fonts-wait');d.classList.add('fonts-ok');};
+if(!document.fonts||!document.fonts.load){done();return;}setTimeout(done,1500);
+Promise.all(['400 100px Anton','400 17px "DM Sans"','700 17px "DM Sans"','500 12px "JetBrains Mono"'].map(function(f){return document.fonts.load(f);})).then(done,done);})();</script>
+
+</head>
+<body class="page-privacy">
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="ProteinPlate"><span class="logo-mark" aria-hidden="true"></span>ProteinPlate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#recipes" data-i18n="nav.recipes">Recipes</a>
+      <a href="tools.html" data-i18n="nav.tools">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main"><div class="wrap prose" style="padding-top:72px;padding-bottom:112px">
+<p class="label">Privacy</p>
+<h1 class="h-xl" style="margin:8px 0 24px">Your data stays on your device</h1>
+<p>ProteinPlate has no accounts, no cookies, no analytics and no ads.</p>
+<p>The macro calculator, meal planner and shopping list keep what you enter in your browser’s session storage. It is never sent anywhere and is cleared when you close the tab.</p>
+<p>Fonts and images are served from this site, so no third party sees your visit.</p>
+<p>The site is hosted on GitHub Pages. GitHub may log your IP address for security, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s privacy statement</a>.</p>
+<h2 class="h-md" style="margin:40px 0 12px">Nutrition figures</h2>
+<p>Macros come from the original recipe where it gave them. Numbers marked ≈ are our estimates from the ingredients. They are a guide, not medical or dietary advice.</p>
+</div></main>
+
+<dialog class="sheet-dialog picker" id="picker" aria-labelledby="picker-h"></dialog>
+
+<footer class="site-foot">
+  <div class="wrap"><p data-i18n="foot.made">ProteinPlate · High-protein recipes, written in our own words. Dish photos made by us.</p><p><span data-i18n="foot.sample">Nothing you enter is stored.</span> <a href="privacy.html" data-i18n="foot.privacy">Privacy</a></p></div>
+</footer>
+<script src="i18n.js"></script>
+<script src="data/index.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>

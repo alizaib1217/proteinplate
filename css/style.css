@@ -685,3 +685,18 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); scroll-padding-bottom: 
 html:has(.page-home) { scroll-padding-top: calc(var(--header-h) + 190px); }
 @media (max-width: 820px) { html:has(.page-home) { scroll-padding-top: calc(var(--header-h) + 130px); } }
 .search svg { pointer-events: none; }
+
+.ms-item .approx { font-size: .6em; vertical-align: .32em; margin-right: .06em; opacity: .75; }
+.ms-note { grid-column: 1 / -1; margin: 0; font-size: .82rem; opacity: .8; }
+.prose p { margin: 0 0 16px; line-height: 1.6; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+.site-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.prose > * { max-width: 68ch; }
+.macro-strip .wrap { align-items: start; }
+.ms-head { display: none; grid-column: 1 / -1; margin: 0; }
+@media (max-width: 820px) {
+  .ms-head { display: block; }
+  .ms-item .label .per { display: none; }
+  .ms-item .approx { font-size: .5em; }
+}

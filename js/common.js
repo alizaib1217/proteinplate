@@ -124,8 +124,8 @@
         <p class="label card-cat">${PP.esc(PP.t('cat.' + r.category))}</p>
         <h3 class="card-title">${PP.esc(L.title)}</h3>
         <div class="card-meta">
-          ${m.protein_g != null ? `<span class="badge">${PP.esc(PP.t('card.protein', { n: PP.num(m.protein_g, 1) }))}</span>` : ''}
-          ${m.kcal != null ? `<span class="mono">${PP.num(m.kcal)} kcal</span>` : ''}
+          ${m.protein_g != null ? `<span class="badge">${(r.macros_estimated || []).includes('protein_g') ? '≈' : ''}${PP.esc(PP.t('card.protein', { n: PP.num(m.protein_g, 1) }))}</span>` : ''}
+          ${m.kcal != null ? `<span class="mono">${(r.macros_estimated || []).includes('kcal') ? '≈' : ''}${PP.num(m.kcal)} kcal</span>` : ''}
           <span class="mono">${PP.esc(PP.t('card.time', { n: PP.totalMin(r) }))}</span>
         </div>
       </div></a>`;
